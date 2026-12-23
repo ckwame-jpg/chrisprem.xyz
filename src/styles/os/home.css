@@ -18,7 +18,7 @@ html:has(.home) { scroll-padding-top: 80px; scroll-behavior: smooth; }
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 0 20px; white-space: nowrap; cursor: pointer;
   border: 1px solid var(--line-2); border-radius: 8px;
-  color: var(--fg); font-weight: 500;
+  background: var(--bg); color: var(--fg); font-weight: 500;
   transition: border-color 0.15s, background-color 0.15s;
 }
 .btn:hover { border-color: var(--accent); }
@@ -46,10 +46,6 @@ html:has(.home) { scroll-padding-top: 80px; scroll-behavior: smooth; }
 
 /* hero */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-.hero-sky {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-  -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent);
-}
 .hero .wrap {
   position: relative; display: grid; align-items: center; gap: 64px;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);

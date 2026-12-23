@@ -1,8 +1,5 @@
 import "@/styles/v1/theme.css";
-import "@/styles/v1/cosmos.css";
-import { CursorEffects } from "@/components/cosmos/CursorEffects";
-import { ShootingStars } from "@/components/cosmos/ShootingStars";
-import { StarfieldCanvas } from "@/components/cosmos/StarfieldCanvas";
+import "@/styles/v1/version-toggle.css";
 import ThemeProvider from "@/components/v1/ThemeProvider";
 
 export const metadata = {
@@ -11,12 +8,5 @@ export const metadata = {
 };
 
 export default function V1Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <StarfieldCanvas />
-      <ShootingStars />
-      <CursorEffects />
-      <ThemeProvider>{children}</ThemeProvider>
-    </>
-  );
+  return <ThemeProvider>{children}</ThemeProvider>;
 }
