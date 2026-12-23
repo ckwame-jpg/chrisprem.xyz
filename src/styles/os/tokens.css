@@ -1,18 +1,35 @@
 :root {
+  /* surfaces */
   --bg: #050d22;
-  --bg-elev: #0a1430;
+  --bg-elev: #081230;
+  --bg-hover: #0c1a40;
   --bg-deep: #02071a;
-  --fg: #F5F5F5;
-  --fg-2: rgba(245, 245, 245, 0.78);
-  --fg-3: rgba(245, 245, 245, 0.55);
-  --fg-4: rgba(245, 245, 245, 0.32);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-2: rgba(255, 255, 255, 0.16);
+
+  /* text: every step clears 4.5:1 on --bg, --bg-elev and --bg-deep */
+  --fg: #eceef4;
+  --fg-2: #b9c0d2;
+  --fg-3: #8f98b0;
+
+  --line: #1a2544;
+  --line-2: #2f3c62;
+
   --accent: #7dd3fc;
-  --accent-2: #a78bfa;
+  --accent-ink: #04122a;
+  --accent-2: #b7a1fb;
   --good: #67e866;
   --warn: #fbbf24;
-  --bad: #ef4444;
-  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: 'Geist', system-ui, sans-serif;
+  --bad: #ff7b7b;
+
+  /* chart series, checked for colour blindness on --bg-elev */
+  --series-1: #2f9fd8;
+  --series-2: #d9822b;
+
+  /* names the latency globe uses; /v1 sets its own inside .v1-root */
+  --text-primary: var(--fg);
+  --text-secondary: var(--fg-2);
+  --text-muted: var(--fg-3);
+  --border-subtle: var(--line);
+
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "Geist", system-ui, sans-serif;
 }

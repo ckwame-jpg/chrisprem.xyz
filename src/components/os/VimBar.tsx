@@ -8,9 +8,9 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { emit } from "@/lib/os/bus";
-import { SITE_REPO_URL } from "@/lib/os/links";
-import type { ProjectId } from "@/lib/os/types";
+import { openProject } from "@/lib/os/bus";
+import { RESUME_PATH, SITE_REPO_URL } from "@/lib/os/links";
+import { PROJECT_IDS } from "@/lib/os/projects";
 
 interface VimCommand {
   cmd: string;
@@ -18,37 +18,17 @@ interface VimCommand {
   run: () => void;
 }
 
-const SCROLL_OFFSET = 60;
-
-function scrollToSelector(selector: string) {
-  const el = document.querySelector(selector);
-  if (!el) return;
-  const y = el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
-  window.scrollTo({ top: y, behavior: "smooth" });
-}
-
-function focusProject(project: ProjectId) {
-  emit("arch:focus", { project });
-  window.setTimeout(() => scrollToSelector("#arch"), 80);
-}
+const jump = (id: string) => () => document.getElementById(id)?.scrollIntoView({ block: "start" });
 
 const COMMANDS: VimCommand[] = [
-  { cmd: "goto hero", desc: "Jump to the top", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
-  { cmd: "goto shell", desc: "Jump to the terminal", run: () => scrollToSelector("#terminal") },
-  { cmd: "goto systems", desc: "Jump to the architecture diagrams", run: () => scrollToSelector("#arch") },
-  { cmd: "goto uptime", desc: "Jump to observability", run: () => scrollToSelector(".uptime") },
-  { cmd: "goto contact", desc: "Jump to the contact endpoint", run: () => scrollToSelector("#endpoint") },
-  { cmd: "goto globe", desc: "Open the latency globe", run: () => { window.location.href = "/playground/latency"; } },
-  { cmd: "project habits", desc: "Load the habitual-habits architecture", run: () => focusProject("habitual-habits") },
-  { cmd: "project shortener", desc: "Load the url-shortener architecture", run: () => focusProject("url-shortener") },
-  { cmd: "project taskboard", desc: "Load the taskboard architecture", run: () => focusProject("taskboard") },
-  { cmd: "project fantasy", desc: "Load the fantasy-tool architecture", run: () => focusProject("fantasy-tool") },
-  { cmd: "project gh", desc: "Load the gh-stats architecture", run: () => focusProject("gh-stats") },
-  { cmd: "replay trace", desc: "Replay the hero request trace", run: () => emit("trace:replay") },
-  { cmd: "source", desc: "View this site's source on GitHub", run: () => window.open(SITE_REPO_URL, "_blank", "noopener,noreferrer") },
-  { cmd: "whoami", desc: "Open about.md in the terminal", run: () => scrollToSelector("#terminal") },
-  { cmd: "help", desc: "List commands (you're looking at it)", run: () => {} },
-  { cmd: "quit", desc: "Close this command bar", run: () => {} },
+  { cmd: "work", desc: "Projects", run: jump("work") },
+  { cmd: "experience", desc: "Where I've worked", run: jump("experience") },
+  { cmd: "shell", desc: "The terminal", run: jump("shell") },
+  { cmd: "contact", desc: "Send me a message", run: jump("contact") },
+  { cmd: "resume", desc: "Open my resume", run: () => window.open(RESUME_PATH, "_blank", "noopener,noreferrer") },
+  { cmd: "source", desc: "This site's code on GitHub", run: () => window.open(SITE_REPO_URL, "_blank", "noopener,noreferrer") },
+  ...PROJECT_IDS.map((id) => ({ cmd: `open ${id}`, desc: "Jump to this project", run: () => openProject(id) })),
+  { cmd: "globe", desc: "The latency globe", run: () => window.location.assign("/playground/latency") },
 ];
 
 function fuzzyMatch(query: string, cmd: VimCommand): boolean {
@@ -99,7 +79,7 @@ export default function VimBar() {
     [matches, closeBar],
   );
 
-  // global key listener: `:` or ⌘P / ctrl-P opens; Esc closes etc.
+  // ":" opens the bar, Esc closes it. Cmd/Ctrl-P is left alone so people can print.
   useEffect(() => {
     const onGlobalKey = (event: globalThis.KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -108,7 +88,7 @@ export default function VimBar() {
         tag === "INPUT" || tag === "TEXTAREA"
           ? target !== inputRef.current
           : false;
-      if (!open && !inField && (event.key === ":" || ((event.key === "p" || event.key === "P") && (event.metaKey || event.ctrlKey)))) {
+      if (!open && !inField && event.key === ":") {
         event.preventDefault();
         openBar();
       } else if (open && event.key === "Escape") {
@@ -143,7 +123,7 @@ export default function VimBar() {
       aria-hidden={!open}
       inert={!open}
       role="dialog"
-      aria-label="command bar"
+      aria-label="Quick jumps"
     >
       <div className="vim-wrap">
         <span className="vim-prompt">:</span>
@@ -152,15 +132,13 @@ export default function VimBar() {
           className="vim-input"
           autoComplete="off"
           spellCheck={false}
-          placeholder="goto contact · project habits · replay trace · source · help"
+          placeholder="work, contact, open season-sim"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={onInputKey}
-          aria-label="command input"
+          aria-label="Type a place to jump to"
         />
-        <span className="vim-hint">
-          <kbd>esc</kbd> close · <kbd>tab</kbd> complete · <kbd>↵</kbd> run
-        </span>
+        <span className="vim-hint">Enter to go, Esc to close</span>
       </div>
       <div className="vim-suggest">
         {matches.map((m, i) => (
@@ -171,7 +149,6 @@ export default function VimBar() {
             onClick={() => runMatch(i)}
             onMouseEnter={() => setSelIdx(i)}
           >
-            <span>{i === selIdx ? "›" : ""}</span>
             <span className="cmd">:{m.cmd}</span>
             <span>{m.desc}</span>
           </button>

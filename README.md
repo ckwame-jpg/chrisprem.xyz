@@ -1,76 +1,56 @@
 # chrisprem.xyz
 
-**The site is the portfolio piece.** An ops/terminal-themed personal site where the interface itself demonstrates the work: a real interactive shell, draggable architecture diagrams of real projects, live telemetry, and a contact form that is an actual API endpoint.
+My portfolio. Live at **[chrisprem.xyz](https://chrisprem.xyz)**. The previous version is still up at [/v1](https://chrisprem.xyz/v1).
 
-**Live: [chrisprem.xyz](https://chrisprem.xyz)** · [v1 (previous version)](https://chrisprem.xyz/v1)
+![The homepage, with the headline "Software that holds up on match day" beside a list of passing test suites](docs/screenshot.png)
 
-![chrisprem.xyz](docs/og-card.png)
-<!-- TODO: swap for a full-page screenshot at docs/screenshot.png -->
+## Every number on the page is real
 
-## What's real (and what's honest about not being)
-
-| Surface | Status |
+| On the page | Where it comes from |
 |---|---|
-| Terminal (`help`, `cat`, `sudo hire-me`, tab-complete, history) | Real, fully client-side |
-| Contact form → `/api/contact` | **Real**: emails via Resend, honest 503 when unconfigured |
-| RTT in the HUD / hero / terminal banner | **Measured** from your browser via `/api/ping` (edge) |
-| GitHub activity strip | **Real**: GraphQL contribution data, 1h cache |
-| FPS in the HUD | Real, smoothed, hides while warming up |
-| Uptime chart + incident story | Synthetic, labeled, and internally consistent (one source of truth: `src/lib/os/uptimeStory.ts`) |
-| Latency globe city pins | Representative demo data, labeled as such - plus your own live RTT |
+| Test board | GitHub Actions, refreshed at most every 15 minutes. Each row links to the run. |
+| Contributions grid | GitHub's GraphQL API, on the same schedule |
+| Speedup chart | The benchmark table in [lineup-optimizer](https://github.com/ckwame-jpg/lineup-optimizer#what-that-bought) |
+| Project facts | Counted from each repo, kept in [`src/lib/os/projects.ts`](src/lib/os/projects.ts) |
+| `ping` and `curl` in the terminal | Real requests from the visitor's browser |
+| City times on the [latency globe](https://chrisprem.xyz/playground/latency) | **Demo data**, and labelled that way. Only "your RTT" is measured. |
 
-## Features
+If you change a project, update `projects.ts` too. The Work section, the test board and the terminal all read from it.
 
-- **Working terminal**: `ls` / `cd` / `cat` a fake filesystem, `run <project>` to trigger the architecture view, `sudo hire-me` for contact info. Tab completion, ↑/↓ history, ctrl-L.
-- **Architecture diagrams**: five real projects rendered as draggable node graphs (Pointer Events, touch included) with per-component notes, code snippets, and source/demo links.
-- **Vim command bar**: press `:` (or ⌘P) anywhere: `goto contact`, `project habits`, `replay trace`, `source`.
-- **Observability section**: uptime strip, GitHub contribution heatmap, request-trace animation.
-- **Latency globe**: three.js globe at [/playground/latency](https://chrisprem.xyz/playground/latency).
-- **OG share card**: generated at build time (`src/app/opengraph-image.tsx`), terminal-styled.
-- Reduced-motion support throughout; animation loops park themselves when off-screen or idle.
+## Run it
 
-## Stack
-
-Next.js 15 (App Router) · React 19 · TypeScript · vanilla CSS (design tokens in `src/styles/os/tokens.css`) · three.js (globe only, lazy-loaded) · deployed on Vercel.
-
-## Environment variables
-
-All optional - every feature degrades gracefully without its variable.
-
-| Variable | Purpose | Without it |
-|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata/robots/sitemap | Falls back to `https://chrisprem.xyz` |
-| `GITHUB_TOKEN` | Classic PAT, `read:user`: powers `/api/github/contributions` | Activity strip shows a profile link |
-| `RESEND_API_KEY` | Sending key for `/api/contact` | Endpoint returns an honest 503 with a direct email |
-| `CONTACT_EMAIL` | Recipient for contact messages | Defaults to the address in `src/lib/os/links.ts` |
-
-> **Resend free-tier note:** until a sending domain is verified, Resend only delivers to the email address that owns the Resend account - `CONTACT_EMAIL` must be that address.
-
-## Local development
+Needs Node 20 or later and pnpm 10.
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Optionally copy `.env.example` to `.env.local` and fill in tokens to exercise the real integrations locally.
+## Settings
 
-## Structure
+All optional. Put them in `.env.local`, or in the Vercel project settings.
+
+| Variable | What it's for | Without it |
+|---|---|---|
+| `GITHUB_TOKEN` | Contributions grid, and higher API limits for the test board. A classic token with `read:user`. | The grid is left out. The test board uses GitHub's public API. |
+| `RESEND_API_KEY` | Sending mail from the contact form | The form says it didn't send and shows my email address |
+| `CONTACT_EMAIL` | Where contact messages go | The address in `src/lib/os/links.ts` |
+| `NEXT_PUBLIC_SITE_URL` | Links in metadata, robots.txt and the sitemap | `https://chrisprem.xyz` |
+
+Until a sending domain is verified, Resend only delivers to the address that owns the Resend account, so `CONTACT_EMAIL` has to be that address.
+
+## Where things are
 
 ```
-src/
-  app/                 # routes: / (v2), /v1, /playground/latency,
-                       # /api/contact, /api/ping, /api/github/contributions,
-                       # opengraph-image, robots, sitemap
-  components/os/       # v2 UI: Hero, Terminal, Architecture, Uptime,
-                       # GithubActivity, Endpoint, VimBar, Hud
-  components/cosmos/   # starfield / shooting stars / cursor effects
-  components/v1/       # legacy v1 site (preserved, untouched)
-  hooks/os/            # useMeasuredRtt, useFps, useInView, useReducedMotion…
-  lib/os/              # links.ts (single source of URLs), uptimeStory.ts, prng.ts
-  styles/os/           # tokens, layout, cosmos, animations (vanilla CSS)
+src/app/                 pages, API routes, share image, robots, sitemap
+src/components/os/       the homepage, terminal and command bar
+src/lib/os/projects.ts   everything the site says about each project
+src/lib/os/github.ts     test results and contributions
+src/lib/os/links.ts      email, profiles and resume links
+src/styles/os/           design tokens and styles
+src/**/v1/, cosmos/      the previous version, kept as it was
 ```
 
-## Deploy
+Built with Next.js 15, React 19 and plain CSS. three.js is only loaded on the globe page.
 
-Pushing to `main` deploys via Vercel (project `man-city1` serves chrisprem.xyz). Set the environment variables above in the Vercel project settings; they take effect on the next build.
+Pushing to `main` deploys to Vercel. The project there is called `man-city1`.

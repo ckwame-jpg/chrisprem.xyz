@@ -72,9 +72,3 @@ const getServerSnapshot = () => null;
 export function useMeasuredRtt(): number | null {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
-
-/** Inline measured-RTT number with a deterministic fallback (for text embeds). */
-export function RttMs({ fallback = 28 }: { fallback?: number }) {
-  const measured = useMeasuredRtt();
-  return <>{measured ?? fallback}</>;
-}

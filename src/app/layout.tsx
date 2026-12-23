@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { StarfieldCanvas } from "@/components/cosmos/StarfieldCanvas";
-import { ShootingStars } from "@/components/cosmos/ShootingStars";
-import { CursorEffects } from "@/components/cosmos/CursorEffects";
 import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from "@/lib/os/links";
 
 // Falls back to the production domain (not localhost) so OG/robots/
@@ -20,15 +17,17 @@ const monoFont = Geist_Mono({
   subsets: ["latin"],
 });
 
+const TITLE = "Chris Prempeh, Software Engineer";
+const DESCRIPTION =
+  "Software engineer in Dallas–Fort Worth. I operate the video review systems behind live MLS matches, and I build backends, algorithms and full-stack apps to the same standard.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Chris Prempeh · Software Engineer",
-  description:
-    "Software engineer building end-to-end systems in Python, FastAPI, TypeScript, and Next.js. The site is the portfolio piece: a working terminal, live architecture diagrams, real telemetry, and an API-shaped contact form.",
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
-    title: "Chris Prempeh · Software Engineer",
-    description:
-      "The site is the portfolio piece - a working terminal, live architecture diagrams, and an API-shaped contact form.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: siteUrl,
     siteName: "chrisprem.xyz",
     type: "website",
@@ -59,9 +58,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <StarfieldCanvas />
-        <ShootingStars />
-        <CursorEffects />
         {children}
       </body>
     </html>

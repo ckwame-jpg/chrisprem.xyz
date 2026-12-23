@@ -1,42 +1,31 @@
 import { COMMANDS } from "./commands";
-import { KNOWN_PROJECTS } from "./filesystem";
+import { HOME_FILES, PROJECT_DIRS } from "./filesystem";
+import { CURL_PATHS } from "./live";
 
-const FILE_TOKENS = [
-  "about.md",
-  "experience.txt",
-  "skills.json",
-  "certs.json",
-  "contact.json",
-  "uptime.log",
-  "projects/",
-];
-const API_TOKENS = ["/api/availability", "/api/projects", "/api/skills"];
-const EXTRA_TOKENS = ["hire-me", "uptime/globe"];
-
-const ALL_TOKENS = [
-  ...Object.keys(COMMANDS),
-  ...FILE_TOKENS,
-  ...KNOWN_PROJECTS,
-  ...API_TOKENS,
-  ...EXTRA_TOKENS,
-];
+const ARGUMENTS = [...HOME_FILES, "README.md", "projects/", ...PROJECT_DIRS, ...CURL_PATHS, "hire-me"];
 
 export interface Completion {
   next: string;
   hint?: string[];
 }
 
-export function complete(prefix: string): Completion {
-  const parts = prefix.split(" ");
+function sharedPrefix(words: string[]): string {
+  let prefix = words[0] ?? "";
+  for (const word of words) {
+    while (!word.startsWith(prefix)) prefix = prefix.slice(0, -1);
+  }
+  return prefix;
+}
+
+/** Completes the last word: a command if it's the first word, else an argument. */
+export function complete(line: string): Completion {
+  const parts = line.split(" ");
   const last = parts[parts.length - 1] ?? "";
-  if (!last) return { next: prefix };
-  const matches = ALL_TOKENS.filter((token) => token.startsWith(last));
-  if (matches.length === 1) {
-    parts[parts.length - 1] = matches[0];
-    return { next: parts.join(" ") };
-  }
-  if (matches.length > 1) {
-    return { next: prefix, hint: matches };
-  }
-  return { next: prefix };
+  if (!last) return { next: line };
+  const pool = parts.length === 1 ? Object.keys(COMMANDS) : ARGUMENTS;
+  const matches = pool.filter((word) => word.startsWith(last));
+  if (!matches.length) return { next: line };
+  const prefix = sharedPrefix(matches);
+  const next = [...parts.slice(0, -1), prefix].join(" ");
+  return matches.length > 1 && prefix === last ? { next, hint: matches } : { next };
 }
