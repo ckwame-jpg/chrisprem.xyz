@@ -4,7 +4,7 @@
 @layer base {
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    background: var(--bg);
+    background: var(--space);
     color: var(--fg);
     font-family: var(--sans);
     -webkit-font-smoothing: antialiased;
@@ -55,7 +55,8 @@
 .term-suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-family: var(--mono); font-size: 14px; }
 .term-suggest button {
   min-height: 36px; padding: 0 12px; cursor: pointer;
-  border: 1px solid var(--line-2); border-radius: 6px; color: var(--fg-2);
+  border: 1px solid var(--line-2); border-radius: 6px;
+  background: var(--bg); color: var(--fg-2);
   transition: border-color 0.15s, color 0.15s;
 }
 .term-suggest button:hover { border-color: var(--accent); color: var(--fg); }

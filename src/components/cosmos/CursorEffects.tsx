@@ -8,10 +8,7 @@ interface Ripple {
   y: number;
 }
 
-const INTERACTIVE_SELECTOR =
-  'a, button, input, textarea, select, [role="button"], ' +
-  ".arch-node, .arch-select button, .term-input, .term-suggest button, " +
-  ".uptime .grid i, .magnet, .replay, .vim-suggest .row";
+const INTERACTIVE_SELECTOR = 'a, button, input, textarea, select, summary, [role="button"]';
 
 const RIPPLE_LIFE_MS = 600;
 
@@ -36,11 +33,19 @@ export function CursorEffects() {
     };
 
     const onMove = (e: MouseEvent) => {
+      if (!reduced) root.classList.add("space-cursor");
       mx = e.clientX;
       my = e.clientY;
       const target = e.target;
       const hot = target instanceof Element && !!target.closest(INTERACTIVE_SELECTOR);
       document.body.classList.toggle("cursor-hot", hot);
+      if (!raf) raf = requestAnimationFrame(flush);
+    };
+
+    // Leaving the window parks the glow off screen instead of at the edge.
+    const onLeave = () => {
+      mx = -200;
+      my = -200;
       if (!raf) raf = requestAnimationFrame(flush);
     };
 
@@ -55,11 +60,14 @@ export function CursorEffects() {
 
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("click", onClick, { passive: true });
+    root.addEventListener("mouseleave", onLeave);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("click", onClick);
+      root.removeEventListener("mouseleave", onLeave);
+      root.classList.remove("space-cursor");
       document.body.classList.remove("cursor-hot");
     };
   }, []);

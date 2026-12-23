@@ -3,7 +3,6 @@ import ContactForm from "@/components/os/ContactForm";
 import Contributions from "@/components/os/Contributions";
 import Experience from "@/components/os/Experience";
 import Footer from "@/components/os/Footer";
-import HeroSky from "@/components/os/HeroSky";
 import ProjectRow from "@/components/os/ProjectRow";
 import SiteNav from "@/components/os/SiteNav";
 import Terminal from "@/components/os/Terminal";
@@ -34,18 +33,17 @@ export default async function Home() {
       <SiteNav />
       <main className="home" id="main">
         <div className="hero">
-          <HeroSky />
           <div className="wrap">
             <div>
-              <p className="role" data-clear>
+              <p className="role">
                 Chris Prempeh, software engineer
               </p>
-              <h1 data-clear>Software that holds up on match day.</h1>
-              <p className="lede" data-clear>
+              <h1>Software that holds up on match day.</h1>
+              <p className="lede">
                 I operate the video review (VAR) systems behind live MLS matches, and I worked the stadium network at
                 the 2026 World Cup. I write backends, algorithms and full-stack apps to the same standard.
               </p>
-              <div className="cta" data-clear>
+              <div className="cta">
                 <a className="btn primary" href={RESUME_PATH} target="_blank" rel="noopener noreferrer">
                   Read my resume
                 </a>
@@ -59,7 +57,7 @@ export default async function Home() {
                   LinkedIn
                 </a>
               </div>
-              <p className="facts" data-clear>
+              <p className="facts">
                 Dallas–Fort Worth, TX. BS in Computer Science, 2026. Open to backend, full-stack and platform roles.
               </p>
             </div>

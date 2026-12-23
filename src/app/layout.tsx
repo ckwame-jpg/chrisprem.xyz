@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { CursorEffects } from "@/components/cosmos/CursorEffects";
+import { ShootingStars } from "@/components/cosmos/ShootingStars";
+import { StarfieldCanvas } from "@/components/cosmos/StarfieldCanvas";
 import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from "@/lib/os/links";
 
 // Falls back to the production domain (not localhost) so OG/robots/
@@ -58,6 +61,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <StarfieldCanvas />
+        <ShootingStars />
+        <CursorEffects />
         {children}
       </body>
     </html>
