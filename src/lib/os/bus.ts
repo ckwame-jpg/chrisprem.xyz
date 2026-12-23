@@ -1,34 +1,19 @@
-import type { ProjectId } from "./types";
+import type { ProjectId } from "./projects";
 
-export interface BusEvents {
-  "trace:replay": void;
-  "arch:focus": { project: ProjectId };
-  "section:scroll": { id: string };
-  "vim:open": void;
-  "trace:hover": { active: boolean };
-}
+/** Lets the terminal and command bar talk to the Work section. */
+type Listener = (project: ProjectId) => void;
 
-type Listener<K extends keyof BusEvents> = (payload: BusEvents[K]) => void;
+const listeners = new Set<Listener>();
 
-const listeners = new Map<keyof BusEvents, Set<Listener<keyof BusEvents>>>();
-
-export function on<K extends keyof BusEvents>(event: K, fn: Listener<K>): () => void {
-  const set = listeners.get(event) ?? new Set();
-  set.add(fn as Listener<keyof BusEvents>);
-  listeners.set(event, set);
+export function onOpenProject(fn: Listener): () => void {
+  listeners.add(fn);
   return () => {
-    set.delete(fn as Listener<keyof BusEvents>);
+    listeners.delete(fn);
   };
 }
 
-export function emit<K extends keyof BusEvents>(
-  event: K,
-  ...args: BusEvents[K] extends void ? [] : [payload: BusEvents[K]]
-): void {
-  const set = listeners.get(event);
-  if (!set) return;
-  const payload = args[0] as BusEvents[K];
-  for (const fn of set) {
-    (fn as Listener<K>)(payload);
-  }
+/** Scrolls to a project and, if it has a diagram, opens it. */
+export function openProject(project: ProjectId): void {
+  listeners.forEach((fn) => fn(project));
+  document.getElementById(`project-${project}`)?.scrollIntoView({ block: "start" });
 }

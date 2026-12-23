@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Fragment,
   type KeyboardEvent,
   type ReactNode,
   useCallback,
@@ -13,8 +12,7 @@ import {
 import { COMMANDS, renderPrompt } from "./terminal/commands";
 import type { CommandContext } from "./terminal/commands";
 import { complete } from "./terminal/completion";
-import { Dim, Host, Ok } from "./terminal/output";
-import { RttMs } from "@/hooks/os/useMeasuredRtt";
+import { Dim } from "./terminal/output";
 
 interface TerminalLine {
   id: number;
@@ -22,16 +20,7 @@ interface TerminalLine {
   asPre?: boolean;
 }
 
-const SUGGESTION_CHIPS = [
-  "about",
-  "projects",
-  "cat skills.json",
-  "cat certs.json",
-  "curl /api/availability",
-  "ping habitual-habits",
-  "run habitual-habits",
-  "sudo hire-me",
-];
+const SUGGESTIONS = ["sudo hire-me", "projects", "cat experience.txt", "ping", "help"];
 
 let lineSeq = 0;
 const nextLineId = () => {
@@ -39,33 +28,18 @@ const nextLineId = () => {
   return lineSeq;
 };
 
-const initialBootLines = (): TerminalLine[] => [
-  { id: nextLineId(), node: <Dim>Last login: just now from your browser</Dim> },
-  {
-    id: nextLineId(),
-    node: (
-      <span>
-        <Ok>●</Ok> connected to <Host>chrisprem.xyz</Host> ·{" "}
-        <Dim>
-          tls 1.3 · <RttMs />
-          ms
-        </Dim>
-      </span>
-    ),
-  },
-  {
-    id: nextLineId(),
-    node: (
-      <Dim>
-        Type <span className="val">help</span> to see what&apos;s here, or click a suggestion below.
-      </Dim>
-    ),
-  },
-  { id: nextLineId(), node: " " },
-];
+/** Starts with the contact details showing, for anyone who doesn't type. */
+const openingLines = (): TerminalLine[] => {
+  const opening = COMMANDS.sudo("hire-me", { cwd: "~", setCwd: () => {}, history: [] });
+  return [
+    { id: nextLineId(), node: <>{renderPrompt("~")} sudo hire-me</> },
+    { id: nextLineId(), node: opening.kind === "output" ? opening.node : null, asPre: true },
+    { id: nextLineId(), node: " " },
+  ];
+};
 
 export default function Terminal() {
-  const [lines, setLines] = useState<TerminalLine[]>(initialBootLines);
+  const [lines, setLines] = useState<TerminalLine[]>(openingLines);
   const [cwd, setCwd] = useState("~");
   const [value, setValue] = useState("");
   const cwdRef = useRef(cwd);
@@ -107,13 +81,13 @@ export default function Terminal() {
 
       const [cmd, ...rest] = trimmed.split(/\s+/);
       const arg = rest.join(" ");
-      const fn = COMMANDS[cmd];
+      const fn = Object.hasOwn(COMMANDS, cmd) ? COMMANDS[cmd] : undefined;
       if (!fn) {
         append({
           node: (
             <>
               <span className="err">{cmd}: command not found</span>{" "}
-              <Dim>- try `help`</Dim>
+              <Dim>(try help)</Dim>
             </>
           ),
         });
@@ -127,9 +101,6 @@ export default function Terminal() {
           setCwd(next);
         },
         history: historyRef.current,
-        scrollTo: (selector) => {
-          document.querySelector(selector)?.scrollIntoView({ block: "center", behavior: "smooth" });
-        },
       };
       const result = fn(arg, ctx);
 
@@ -170,7 +141,7 @@ export default function Terminal() {
         }
         return;
       }
-      if (event.key === "Tab") {
+      if (event.key === "Tab" && !event.shiftKey && value.trim()) {
         event.preventDefault();
         const result = complete(value);
         if (result.next !== value) {
@@ -232,20 +203,12 @@ export default function Terminal() {
       <div
         id="terminal"
         className="terminal"
-        aria-label="02 Terminal"
+        role="group"
+        aria-label="Terminal"
         onClick={onBoxClick}
       >
-        <div className="term-bar">
-          <div className="dots" aria-hidden>
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="title">visitor@chrisprem.xyz · ~ · zsh</div>
-          <div className="hint">
-            <kbd>↑</kbd>
-            <kbd>↓</kbd> · <kbd>TAB</kbd> · <kbd>ctrl</kbd>+<kbd>L</kbd>
-          </div>
+        <div className="term-bar" aria-hidden>
+          visitor@chrisprem.xyz
         </div>
         <div
           ref={bodyRef}
@@ -261,7 +224,8 @@ export default function Terminal() {
               className="term-input"
               autoComplete="off"
               spellCheck={false}
-              aria-label="terminal input"
+              aria-label="Terminal command"
+              autoCapitalize="none"
               value={value}
               onChange={(e) => setValue(e.target.value)}
               onKeyDown={onKeyDown}
@@ -269,8 +233,8 @@ export default function Terminal() {
           </div>
         </div>
       </div>
-      <div className="term-suggest" style={{ marginTop: 10 }}>
-        {SUGGESTION_CHIPS.map((chip) => (
+      <div className="term-suggest">
+        {SUGGESTIONS.map((chip) => (
           <button key={chip} type="button" onClick={() => runChip(chip)}>
             {chip}
           </button>

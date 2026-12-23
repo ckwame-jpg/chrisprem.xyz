@@ -4,31 +4,17 @@ import { ImageResponse } from "next/og";
 import { mulberry32 } from "@/lib/os/prng";
 
 /**
- * Social share card, generated at build time. Terminal-styled to match
- * the site: starfield, boot rows, ssh prompt, name. Satori constraints
- * apply here - flexbox only, no CSS vars, inline hex colors.
+ * Social share card, generated at build time. Satori constraints apply
+ * here - flexbox only, no CSS vars, inline hex colors.
  */
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Chris Prempeh · Software Engineer - chrisprem.xyz";
+export const alt = "Chris Prempeh, software engineer. Software that holds up on match day.";
 
-const FG = "#f5f5f5";
-const DIM = "rgba(245,245,245,0.55)";
-const FAINT = "rgba(245,245,245,0.4)";
+const FG = "#eceef4";
+const DIM = "#b9c0d2";
 const ACCENT = "#7dd3fc";
-const GOOD = "#67e866";
-
-function BootRow({ text }: { text: string }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center" }}>
-      <span style={{ color: FAINT }}>[</span>
-      <span style={{ color: GOOD, margin: "0 10px" }}>ok</span>
-      <span style={{ color: FAINT }}>]</span>
-      <span style={{ marginLeft: 14, color: DIM }}>{text}</span>
-    </div>
-  );
-}
 
 export default async function OgImage() {
   let fonts:
@@ -65,7 +51,7 @@ export default async function OgImage() {
           display: "flex",
           flexDirection: "column",
           position: "relative",
-          backgroundColor: "#050a18",
+          backgroundColor: "#050d22",
           fontFamily: fonts ? "Geist Mono" : "monospace",
         }}
       >
@@ -97,49 +83,25 @@ export default async function OgImage() {
             borderRadius: 18,
           }}
         />
+        <div style={{ display: "flex", margin: "84px 84px 0", fontSize: 30, color: DIM }}>
+          Chris Prempeh, software engineer
+        </div>
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: 10,
-            marginTop: 66,
-            marginLeft: 84,
-            fontSize: 21,
+            margin: "44px 84px 0",
+            fontSize: 82,
+            lineHeight: 1.12,
+            letterSpacing: -5,
+            color: FG,
           }}
         >
-          <BootRow text="mounted · /portfolio" />
-          <BootRow text="7 services · online · 0 degraded" />
+          <div style={{ display: "flex" }}>Software that holds</div>
+          <div style={{ display: "flex" }}>up on match day.</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", marginLeft: 84, marginTop: 64 }}>
-          <div style={{ display: "flex", fontSize: 27, color: ACCENT }}>
-            $ ssh visitor@chrisprem.xyz
-          </div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 88,
-              color: FG,
-              marginTop: 20,
-              letterSpacing: -3,
-            }}
-          >
-            Chris Prempeh
-          </div>
-          <div style={{ display: "flex", fontSize: 42, color: ACCENT, marginTop: 4 }}>
-            Software Engineer
-          </div>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            position: "absolute",
-            left: 84,
-            bottom: 62,
-            fontSize: 21,
-            color: DIM,
-          }}
-        >
-          chrisprem.xyz · the site is the portfolio piece
+        <div style={{ display: "flex", position: "absolute", left: 84, bottom: 74, fontSize: 28, color: ACCENT }}>
+          chrisprem.xyz
         </div>
       </div>
     ),

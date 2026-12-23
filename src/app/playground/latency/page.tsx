@@ -1,6 +1,6 @@
-import Link from "next/link";
-import Hud from "@/components/os/Hud";
 import LatencyGlobe from "@/components/LatencyGlobe";
+import Footer from "@/components/os/Footer";
+import SiteNav from "@/components/os/SiteNav";
 
 export const metadata = {
   title: "Latency globe · chrisprem.xyz",
@@ -12,33 +12,11 @@ export const metadata = {
 export default function LatencyPage() {
   return (
     <>
-      <Hud />
-      <main className="shell">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "baseline",
-            marginBottom: 24,
-            fontFamily: "var(--mono)",
-            fontSize: 11,
-            color: "var(--fg-3)",
-            letterSpacing: "0.06em",
-          }}
-        >
-          <Link
-            href="/"
-            style={{
-              color: "var(--accent)",
-              borderBottom: "1px dashed currentColor",
-            }}
-          >
-            ← cd ~
-          </Link>
-          <span>/playground/latency · zoom-in</span>
-        </div>
+      <SiteNav />
+      <main className="shell" id="main">
         <LatencyGlobe />
       </main>
+      <Footer />
     </>
   );
 }
