@@ -2,7 +2,11 @@
 
 My portfolio. Live at **[chrisprem.xyz](https://chrisprem.xyz)**. The previous version is still up at [/v1](https://chrisprem.xyz/v1).
 
-![The homepage, with the headline "Software that holds up on match day" beside a list of passing test suites](docs/screenshot.png)
+![The Match Day portfolio and its three career paths](docs/match-day.png)
+
+The full resume lives at `/resume.pdf`. The three role-specific PDFs live in `public/resumes/`. The interactive example in `src/components/match/Board.tsx` uses the three saved positions from Touchline’s high press example. It runs locally and is independent of the live coaching library.
+
+[Previous homepage screenshot](docs/screenshot.png)
 
 ## Every number on the page is real
 

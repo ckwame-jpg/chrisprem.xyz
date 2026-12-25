@@ -41,7 +41,8 @@ export default function ContactForm() {
     const found: FieldErrors = {};
     if (!EMAIL_RE.test(from.trim())) found.from = "Enter your email so I can reply.";
     if (!body.trim()) found.body = "Write a message first.";
-    else if (body.trim().length > MAX_MESSAGE) found.body = `Keep it under ${MAX_MESSAGE.toLocaleString("en-US")} characters.`;
+    else if (body.trim().length > MAX_MESSAGE)
+      found.body = `Keep it under ${MAX_MESSAGE.toLocaleString("en-US")} characters.`;
     setErrors(found);
     if (found.from) return fromRef.current?.focus();
     if (found.body) return bodyRef.current?.focus();
@@ -137,21 +138,24 @@ export default function ContactForm() {
           </p>
         </div>
       </form>
-      <pre aria-label="The request this form sends">
-        <em>POST</em> /api/contact{"\n"}
-        content-type: application/json{"\n\n"}
-        {JSON.stringify(buildRequest(from.trim() || "you@company.com", body.trim() || "…"), null, 2)}
-        {answered && (
-          <>
-            {"\n\n"}
-            <span className={answered.kind === "sent" ? "ok" : "bad"}>
-              {answered.status === null ? "No response" : `HTTP ${answered.status}`}
-            </span>
-            {answered.requestId && `\nx-request-id: ${answered.requestId}`}
-            {answered.payload !== null && `\n\n${JSON.stringify(answered.payload, null, 2)}`}
-          </>
-        )}
-      </pre>
+      <details className="request">
+        <summary>View API request</summary>
+        <pre aria-label="The request this form sends">
+          <em>POST</em> /api/contact{"\n"}
+          content-type: application/json{"\n\n"}
+          {JSON.stringify(buildRequest(from.trim() || "you@company.com", body.trim() || "…"), null, 2)}
+          {answered && (
+            <>
+              {"\n\n"}
+              <span className={answered.kind === "sent" ? "ok" : "bad"}>
+                {answered.status === null ? "No response" : `HTTP ${answered.status}`}
+              </span>
+              {answered.requestId && `\nx-request-id: ${answered.requestId}`}
+              {answered.payload !== null && `\n\n${JSON.stringify(answered.payload, null, 2)}`}
+            </>
+          )}
+        </pre>
+      </details>
     </div>
   );
 }

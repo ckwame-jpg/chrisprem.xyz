@@ -1,4 +1,4 @@
-import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/os/links";
+import { TOUCHLINE_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/os/links";
 import { LEAD_PROJECT, PROJECTS, SMALL_PROJECTS } from "@/lib/os/projects";
 
 const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -23,6 +23,10 @@ function wrapText(text: string): string {
 
 /** Project READMEs come from the same data as the Work section. */
 const projectFiles: Record<string, string> = {
+  "projects/touchline/README.md": `# Touchline
+Soccer tactics, practice plans and animated plays for iPhone and iPad.
+Live        ${TOUCHLINE_URL}
+Try: open touchline`,
   [`projects/${LEAD_PROJECT.id}/README.md`]: `# ${LEAD_PROJECT.name}
 ${wrapText(LEAD_PROJECT.summary)}
 
@@ -59,13 +63,14 @@ I worked the stadium network at the 2026 World Cup. I write backends,
 algorithms and full-stack apps to the same standard.
 
 BS in Computer Science, Southern New Hampshire University, 2026.
-Open to backend, full-stack and platform roles.
+Open to software engineering, sports technology and IT roles.
 
 ${EMAIL}
 ${bare(GITHUB_URL)}
 ${bare(LINKEDIN_URL)}`,
   "experience.txt": `Jun - Jul 2026        FIFA World Cup 2026   Network Technician
 Oct 2024 - Present    Sportec Solutions     VAR Technical Manager
+Mar 2023 - Aug 2024   GardaWorld            Security Officer
 Jan 2021 - Jan 2023   Amazon                Data Entry Operator
 May 2026              SNHU                  BS in Computer Science`,
   "skills.json": `{
@@ -74,6 +79,7 @@ May 2026              SNHU                  BS in Computer Science`,
   "frontend":  ["next.js", "react", "tailwind"],
   "data":      ["postgresql", "redis"],
   "infra":     ["docker", "github actions", "linux", "aws s3", "vercel"],
+  "operations": ["VAR", "NVIDIA Jetson", "SSH", "VNC", "network support"],
   "testing":   ["pytest", "googletest", "junit"]
 }`,
   "certs.json": `{
@@ -86,7 +92,8 @@ May 2026              SNHU                  BS in Computer Science`,
   "email":    "${EMAIL}",
   "github":   "${bare(GITHUB_URL)}",
   "linkedin": "${bare(LINKEDIN_URL)}",
-  "resume":   "chrisprem.xyz/resume.pdf"
+  "resume":   "chrisprem.xyz/resume.pdf",
+  "roles":    "chrisprem.xyz/#skills"
 }`,
 };
 

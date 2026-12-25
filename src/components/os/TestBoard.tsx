@@ -18,8 +18,8 @@ function StateIcon({ state }: { state: RunState }) {
 export default function TestBoard({ runs }: { runs: TestRun[] }) {
   return (
     <aside className="panel board">
-      <h2>Tests, right now</h2>
-      <p className="sub">Read from GitHub Actions. Every row links to the run.</p>
+      <h2>GitHub Actions</h2>
+      <p className="sub">Latest completed test runs by project.</p>
       <ul>
         {runs.map((run) => (
           <li key={run.repo}>

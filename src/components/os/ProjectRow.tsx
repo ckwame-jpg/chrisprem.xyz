@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useId, useState } from "react";
 import { onOpenProject } from "@/lib/os/bus";
 import type { Diagram, DiagramNode, Project } from "@/lib/os/projects";
@@ -44,7 +45,13 @@ function ProjectDiagram({ diagram, id }: { diagram: Diagram; id: string }) {
           })}
           {diagram.nodes.map((n) => (
             <g key={n.id}>
-              <rect x={n.x - BOX.width / 2} y={n.y - BOX.height / 2} width={BOX.width} height={BOX.height} rx={8} />
+              <rect
+                x={n.x - BOX.width / 2}
+                y={n.y - BOX.height / 2}
+                width={BOX.width}
+                height={BOX.height}
+                rx={8}
+              />
               <text x={n.x} y={n.y - 3}>
                 {n.label}
               </text>
@@ -106,14 +113,27 @@ export default function ProjectRow({ project }: { project: Project }) {
           )}
         </div>
       </div>
-      <dl className="proof">
-        {project.proof.map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="project-proof">
+        {project.id === "fantasy-tool" && (
+          <a href={project.live} target="_blank" rel="noreferrer">
+            <Image
+              src="/draft.webp"
+              width={1593}
+              height={1148}
+              alt="Fantasy football draft board and league settings"
+              unoptimized
+            />
+          </a>
+        )}
+        <dl className="proof">
+          {project.proof.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
       {project.diagram && open && <ProjectDiagram diagram={project.diagram} id={diagramId} />}
     </article>
   );

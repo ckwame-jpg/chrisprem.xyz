@@ -20,9 +20,9 @@ const monoFont = Geist_Mono({
   subsets: ["latin"],
 });
 
-const TITLE = "Chris Prempeh, Software Engineer";
+const TITLE = "Chris Prempeh | Software Engineering, Sports Technology & IT";
 const DESCRIPTION =
-  "Software engineer in Dallas–Fort Worth. I operate the video review systems behind live MLS matches, and I build backends, algorithms and full-stack apps to the same standard.";
+  "Dallas–Fort Worth software engineer and VAR Technical Manager. Explore Touchline, MLS video review operations and network support at the 2026 FIFA World Cup.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -45,7 +45,8 @@ const personJsonLd = {
   "@type": "Person",
   name: "Chris Prempeh",
   url: SITE_URL,
-  jobTitle: "Software Engineer",
+  jobTitle: "VAR Technical Manager",
+  knowsAbout: ["Software engineering", "Sports technology", "IT and networking"],
   sameAs: [GITHUB_URL, LINKEDIN_URL],
 };
 

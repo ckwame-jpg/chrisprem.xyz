@@ -9,6 +9,7 @@ import { GITHUB_URL } from "./links";
  */
 
 export const PROJECT_IDS = [
+  "touchline",
   "lineup-optimizer",
   "season-sim",
   "url-shortener",
@@ -53,9 +54,9 @@ export interface Project {
 /** Shown first, beside the benchmark chart. */
 export const LEAD_PROJECT = {
   id: "lineup-optimizer",
-  name: "lineup-optimizer",
+  name: "Lineup Optimizer",
   summary:
-    "Finds the best possible fantasy football roster under a salary cap. My first version searched for two minutes on a 300-player pool. The rewrite returns the same answer in 3.8 ms, checked against a brute-force solver that tries every legal roster.",
+    "I replaced a search that took 126 seconds with a dynamic programming solver that takes 3.8 milliseconds on the same 300-player pool. On small pools, I check the answer against every legal roster under the salary cap.",
   stack: "C++17, CMake, GoogleTest",
   repo: `${GITHUB_URL}/lineup-optimizer`,
   howItWorks: `${GITHUB_URL}/lineup-optimizer#how-it-works`,
@@ -74,7 +75,7 @@ export const BENCHMARK = [
 export const PROJECTS: Project[] = [
   {
     id: "season-sim",
-    name: "season-sim",
+    name: "Season Simulator",
     summary:
       "Plays out a fantasy season hundreds of thousands of times across every CPU core, and gives exactly the same result no matter how many cores it runs on.",
     stack: "Java 17, Maven, JUnit 5",

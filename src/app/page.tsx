@@ -1,15 +1,23 @@
 import BenchmarkChart from "@/components/os/BenchmarkChart";
 import ContactForm from "@/components/os/ContactForm";
 import Contributions from "@/components/os/Contributions";
-import Experience from "@/components/os/Experience";
+import {
+  Hero,
+  Pathways,
+  Experience,
+  Touchline,
+  Skills,
+  Credentials,
+  ContactLinks,
+} from "@/components/match/Sections";
 import Footer from "@/components/os/Footer";
 import ProjectRow from "@/components/os/ProjectRow";
-import SiteNav from "@/components/os/SiteNav";
+import Header from "@/components/match/Header";
 import Terminal from "@/components/os/Terminal";
 import TestBoard from "@/components/os/TestBoard";
 import VimBar from "@/components/os/VimBar";
 import { getContributions, getTestRuns } from "@/lib/os/github";
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_PATH } from "@/lib/os/links";
+import { GITHUB_URL } from "@/lib/os/links";
 import { LEAD_PROJECT, PROJECTS, SMALL_PROJECTS } from "@/lib/os/projects";
 
 export const metadata = {
@@ -23,51 +31,19 @@ export const revalidate = 900;
 const CONTRIBUTION_WEEKS = 39;
 
 export default async function Home() {
-  const [runs, contributions] = await Promise.all([
-    getTestRuns(),
-    getContributions(CONTRIBUTION_WEEKS),
-  ]);
+  const [runs, contributions] = await Promise.all([getTestRuns(), getContributions(CONTRIBUTION_WEEKS)]);
 
   return (
     <>
-      <SiteNav />
-      <main className="home" id="main">
-        <div className="hero">
-          <div className="wrap">
-            <div>
-              <p className="role">
-                Chris Prempeh, software engineer
-              </p>
-              <h1>Software that holds up on match day.</h1>
-              <p className="lede">
-                I operate the video review (VAR) systems behind live MLS matches, and I worked the stadium network at
-                the 2026 World Cup. I write backends, algorithms and full-stack apps to the same standard.
-              </p>
-              <div className="cta">
-                <a className="btn primary" href={RESUME_PATH} target="_blank" rel="noopener noreferrer">
-                  Read my resume
-                </a>
-                <a className="btn" href={`mailto:${EMAIL}`}>
-                  Email me
-                </a>
-                <a className="link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                  GitHub
-                </a>
-                <a className="link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                  LinkedIn
-                </a>
-              </div>
-              <p className="facts">
-                Dallas–Fort Worth, TX. BS in Computer Science, 2026. Open to backend, full-stack and platform roles.
-              </p>
-            </div>
-            <TestBoard runs={runs} />
-          </div>
-        </div>
-
+      <Header />
+      <main className="home match" id="main">
+        <Hero />
+        <Pathways />
+        <Experience />
         <section className="section" id="work">
           <div className="wrap">
-            <h2>Work</h2>
+            <h2>Projects</h2>
+            <Touchline />
             <article className="lead" id={`project-${LEAD_PROJECT.id}`}>
               <div className="lead-text">
                 <h3>{LEAD_PROJECT.name}</h3>
@@ -83,7 +59,12 @@ export default async function Home() {
                   >
                     Source
                   </a>
-                  <a className="link" href={LEAD_PROJECT.howItWorks} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="link"
+                    href={LEAD_PROJECT.howItWorks}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     How it works
                   </a>
                 </div>
@@ -106,26 +87,35 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="section" id="experience">
-          <div className="wrap">
-            <h2>Experience</h2>
-            <Experience />
-          </div>
-        </section>
-
+        <Skills />
         <section className="section" id="shell">
           <div className="wrap">
-            <h2>Prefer a terminal?</h2>
-            <p className="intro">This one works. Type a command, or try one of these.</p>
-            <Terminal />
-            {contributions && <Contributions data={contributions} />}
+            <h2>Engineering playground</h2>
+            <div className="sandbox-grid">
+              <TestBoard runs={runs} />
+              <div className="shell-demo">
+                <p>
+                  Try <code>open touchline</code> or pick a command below.
+                </p>
+                <Terminal />
+              </div>
+            </div>
+            {contributions ? (
+              <Contributions data={contributions} />
+            ) : (
+              <a href={GITHUB_URL} className="plain github-fallback">
+                View activity on GitHub ↗
+              </a>
+            )}
+            <a href="/playground/latency" className="plain github-fallback">
+              Explore the latency globe ↗
+            </a>
           </div>
         </section>
-
+        <Credentials />
         <section className="section" id="contact">
-          <div className="wrap">
-            <h2>Get in touch</h2>
-            <p className="intro">This form is a real API call. Fill it in and watch the request build itself.</p>
+          <div className="wrap recruitment">
+            <ContactLinks />
             <ContactForm />
           </div>
         </section>

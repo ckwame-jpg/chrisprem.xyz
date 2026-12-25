@@ -3,6 +3,7 @@
 @import "../styles/os/layout.css";
 @import "../styles/os/cosmos.css";
 @import "../styles/os/home.css";
+@import "../styles/os/match.css";
 
 @theme inline {
   --font-sans: var(--font-geist-sans);

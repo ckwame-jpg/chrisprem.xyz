@@ -204,7 +204,7 @@ export const COMMANDS: Record<string, Command> = {
         row("email", linkify(EMAIL)),
         row("github", linkify(GITHUB_URL.replace("https://", ""))),
         row("linkedin", linkify(LINKEDIN_URL.replace("https://www.", "").replace(/\/$/, ""))),
-        row("status", "Open to backend, full-stack and platform roles"),
+        row("status", "Open to software engineering, sports technology and IT roles"),
       ),
     );
   },
